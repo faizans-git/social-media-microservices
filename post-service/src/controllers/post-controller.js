@@ -3,6 +3,9 @@ const logger = require("../utils/logger");
 const redisClient = require("../db/connectToRedis");
 const { invalidatePostCache } = require("../utils/cacheControllers");
 const { publishEvent } = require("../utils/rabbitmq");
+const {
+  uploadMediaToCloudinary,
+} = require("../../../media-service/src/utils/cloudinary");
 
 const createPost = async (req, res) => {
   try {
